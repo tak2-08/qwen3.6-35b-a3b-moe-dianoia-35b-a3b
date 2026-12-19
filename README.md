@@ -143,7 +143,7 @@ The full technical report (method, every measurement, limitations) is in **[REPO
 
 - `src/`: training and evaluation pipeline (code map in REPORT.md §7)
 - `REPORT.md`: technical report
-- `research/`: step-by-step research posts (17 so far)
+- `research/`: step-by-step research posts (20 so far)
 - **Not included:** model weights, the adapter, training data, and how the data was collected
   - Training data: about 2,900 private Korean step-by-step solutions made with several teacher LLMs, filtered by automatic answer matching and repetition-loop filtering.
 
