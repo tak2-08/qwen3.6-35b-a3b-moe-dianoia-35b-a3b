@@ -51,6 +51,10 @@ T2 Lab works by three rules.
 | BFCL tool calling, 300 items | 258 (Dianoia-1) | 268 (p = 0.11, no difference detected) |
 | 64 questions missed twice from memory: correct | 5 (no knowledge base) | **47** (with it) |
 
+<p align="center"><img src="assets/knowledge_map.png" alt="Knowledge map of Dianoia-1.1: about 4,900 linked documents" width="80%"></p>
+
+<p align="center"><sub>The knowledge map of Dianoia-1.1. Dots are documents, lines are links. Blue: commands, green: app steps, orange: rules, purple: documents, pink: linked documents.</sub></p>
+
 - **Less was better.** Taking out the distilled adapter from Dianoia-1 improved how the model uses tools. The original model also scores 105 of 108, so this is closer to winning back what was lost than to beating the original.
 - **The knowledge base sits on the model server.** It is not tied to one app, and the model decides when to search.
 - **Speed was the weak point.** One search took about 4 seconds, which is what 1.2 fixed.
