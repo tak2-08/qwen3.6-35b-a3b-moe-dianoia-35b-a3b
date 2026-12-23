@@ -35,6 +35,28 @@ T2 Lab works by three rules.
 - **What's new (Dianoia-1.2):** active RAG. The model decides for itself when to look something up, and says so when there is nothing to find. See below.
 - **Where it is going:** fewer made-up answers when nothing was found, better judgment about when to call tools, and knowledge the model can keep inside itself.
 
+## What changed in each version
+
+| Version | Date | What changed |
+|---|---|---|
+| Dianoia-1 | Dec 16, 2026 | First complete build: the merged model plus two adapters, connected to a desktop app ([post 19](research/19_dianoia1_final_build.md), [post 20](research/20_dianoia1_spec.md)) |
+| **Dianoia-1.1** | Dec 21, 2026 | Removed an adapter that hurt tool use, and added the first **knowledge base** the model searches by itself |
+| **Dianoia-1.2** | Dec 24, 2026 | Same model as 1.1. Search is about ten times faster, and the same knowledge in four languages is handled as one ([post 21](research/21_dianoia12_active_rag.md)) |
+
+### Dianoia-1.1: a cleaner model and its first knowledge base
+
+| Same questions | Before | Dianoia-1.1 |
+|---|---|---|
+| 108 web, calculation and plain requests: handled well | 93 (Dianoia-1) | **104** (p = 0.007) |
+| BFCL tool calling, 300 items | 258 (Dianoia-1) | 268 (p = 0.11, no difference detected) |
+| 64 questions missed twice from memory: correct | 5 (no knowledge base) | **47** (with it) |
+
+- **Less was better.** Taking out the distilled adapter from Dianoia-1 improved how the model uses tools. The original model also scores 105 of 108, so this is closer to winning back what was lost than to beating the original.
+- **The knowledge base sits on the model server.** It is not tied to one app, and the model decides when to search.
+- **Speed was the weak point.** One search took about 4 seconds, which is what 1.2 fixed.
+
+The last row only holds questions the model had missed, and about half of them ask for saved values nobody could know without the documents, so don't read it as everyday accuracy. The search was improved once more after this test and not measured again in its final form.
+
 ## New in Dianoia-1.2: active RAG
 
 The model decides whether it needs to search, writes its own query, opens only the documents it wants, and is told when the knowledge base probably has no answer. It all runs on the same 8 GB card, with no change to the model weights.
