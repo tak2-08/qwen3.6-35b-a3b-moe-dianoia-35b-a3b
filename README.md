@@ -3,7 +3,7 @@
 **English** | [한국어](README.ko.md)
 
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE)
-![Model](https://img.shields.io/badge/model-Dianoia--1%2035B--A3B-purple)
+![Model](https://img.shields.io/badge/model-Dianoia--1.2%2035B--A3B-purple)
 ![Base model](https://img.shields.io/badge/base-Qwen3.6--35B--A3B%20MoE-blue)
 ![GPU](https://img.shields.io/badge/GPU-RTX%203070%208GB-76b900)
 ![RAM](https://img.shields.io/badge/RAM-16GB-informational)
@@ -32,7 +32,25 @@ T2 Lab works by three rules.
 - **What it is:** T2 Lab's model family, built on Qwen3.6-35B-A3B (a 35B Mixture-of-Experts model with 3B active parameters). It is tuned to work through Korean problems step by step and finish with a clear answer, in fewer tokens.
 - **Where it runs:** everything in this repo, training included, was done on one home PC with an RTX 3070 8 GB and 16 GB of RAM.
 - **How it is built:** every change is measured against the original model on the same questions, with paired tests, before deciding whether to keep it.
-- **Where it is going:** better judgment about when to call tools, and knowledge the model can keep inside itself instead of looking it up.
+- **What's new (Dianoia-1.2):** active RAG. The model decides for itself when to look something up, and says so when there is nothing to find. See below.
+- **Where it is going:** fewer made-up answers when nothing was found, better judgment about when to call tools, and knowledge the model can keep inside itself.
+
+## New in Dianoia-1.2: active RAG
+
+The model decides whether it needs to search, writes its own query, opens only the documents it wants, and is told when the knowledge base probably has no answer. It all runs on the same 8 GB card, with no change to the model weights.
+
+| Same 40 questions per row | From memory only | Dianoia-1.2 |
+|---|---|---|
+| Answer is in the knowledge base, model was wrong or unsure: correct | 33.3% | **97.5%** |
+| Cannot be answered: made-up answers | 75.8% | **20.0%** |
+| Already known: correct | 100% | 100% |
+
+| Search, same 254 questions | Before (1.1) | Now (1.2) |
+|---|---|---|
+| Median time | 3.97 s | **0.40 s** |
+| Right document in the top 8 | 87.4% | **94.5%** (p < 0.001) |
+
+The first row only holds questions the model had missed at least once from memory, and they were written from documents in the knowledge base, so the gap looks larger than it would in everyday use. The two columns were also graded in different ways. Limits, failures and what is withheld are in [post 21](research/21_dianoia12_active_rag.md) (Korean).
 
 ## How it started
 
@@ -135,7 +153,7 @@ Every benchmark dropped slightly except Korean reading, which went up. The adapt
 
 ## The road here
 
-Training wasn't the plan at first. It started with just getting a big model to run on this PC, then adding knowledge, then making it remember things from one mention, and finally touching the weights. I wrote it up as a series of research posts (in Korean, 17 so far): **→ [research log](research/README.md)**
+Training wasn't the plan at first. It started with just getting a big model to run on this PC, then adding knowledge, then making it remember things from one mention, and finally touching the weights. I wrote it up as a series of research posts (in Korean, 21 so far): **→ [research log](research/README.md)**
 
 The full technical report (method, every measurement, limitations) is in **[REPORT.md](REPORT.md)**.
 
@@ -143,7 +161,7 @@ The full technical report (method, every measurement, limitations) is in **[REPO
 
 - `src/`: training and evaluation pipeline (code map in REPORT.md §7)
 - `REPORT.md`: technical report
-- `research/`: step-by-step research posts (20 so far)
+- `research/`: step-by-step research posts (21 so far)
 - **Not included:** model weights, the adapter, training data, and how the data was collected
   - Training data: about 2,900 private Korean step-by-step solutions made with several teacher LLMs, filtered by automatic answer matching and repetition-loop filtering.
 
