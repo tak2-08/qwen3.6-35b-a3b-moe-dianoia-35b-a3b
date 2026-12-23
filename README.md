@@ -15,7 +15,7 @@
 
 ## T2 Lab
 
-**T2 Lab is Tak2's lab.** There is no institute and no server room. The whole lab is one computer on a desk at home (RTX 3070 8 GB, 16 GB RAM), and Tak2 alone sets the research direction.
+**T2 Lab is Tak2's lab.** There is no institute and no server room. The whole lab is one computer on a desk at home (RTX 3070 8 GB, 16 GB RAM[^ram]), and Tak2 alone sets the research direction.
 
 It started with a small question: "Will a 35B model even run on this PC?" Splitting the experts across GPU, RAM and SSD made it run (posts 1 - 2). Once it ran, I wanted it smarter, so I added Korean knowledge and a "learn it from one mention" memory (posts 3 - 4). Next came real layer training on 8 GB, which the usual tools can't do, and the exam-solving adapter that came out of it (posts 5 - 6, 9). Merging public fine-tunes, mixed quantization and distillation from teacher models then produced the current baseline model (posts 10 - 11). Now the lab is rebuilding its measurements from scratch and moving on to keeping new knowledge inside the model itself (posts 13 - 16).
 
@@ -30,7 +30,7 @@ T2 Lab works by three rules.
 **A Korean step-by-step reasoning model that is trained and run on one 8 GB GPU.**
 
 - **What it is:** T2 Lab's model family, built on Qwen3.6-35B-A3B (a 35B Mixture-of-Experts model with 3B active parameters). It is tuned to work through Korean problems step by step and finish with a clear answer, in fewer tokens.
-- **Where it runs:** everything in this repo, training included, was done on one home PC with an RTX 3070 8 GB and 16 GB of RAM.
+- **Where it runs:** almost everything in this repo, training included, was done on one home PC with an RTX 3070 8 GB and 16 GB of RAM.[^ram] Some Dianoia-1.2 experiments also used a borrowed Kaggle accelerator.[^kaggle]
 - **How it is built:** every change is measured against the original model on the same questions, with paired tests, before deciding whether to keep it.
 - **What's new (Dianoia-1.2):** active RAG. The model decides for itself when to look something up, and says so when there is nothing to find. See below.
 - **Where it is going:** fewer made-up answers when nothing was found, better judgment about when to call tools, and knowledge the model can keep inside itself.
@@ -178,3 +178,6 @@ See [CITATION.cff](CITATION.cff) (GitHub shows a "Cite this repository" button).
 ## License
 
 CC BY-NC 4.0: non-commercial research and education only. See [LICENSE](LICENSE). The base model (Qwen3.6-35B-A3B, Apache-2.0) and llama.cpp (MIT) keep their own licenses. "Dianoia" is this project's model name and does not change those licenses.
+
+[^ram]: Upgraded to 32 GB on December 23, 2026. Results from before that date were measured with 16 GB.
+[^kaggle]: Kaggle's NVIDIA Tesla T4 x2 (December 2026). It was used for short training feasibility tests and for the "from memory only" answers in the Dianoia-1.2 comparison. The Dianoia-1.2 answers and the search timings come from the home PC.
