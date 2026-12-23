@@ -40,8 +40,8 @@ T2 Lab works by three rules.
 | Version | Date | What changed |
 |---|---|---|
 | Dianoia-1 | Dec 16, 2026 | First complete build: the merged model plus two adapters, connected to a desktop app ([post 19](research/19_dianoia1_final_build.md), [post 20](research/20_dianoia1_spec.md)) |
-| **Dianoia-1.1** | Dec 21, 2026 | Removed an adapter that hurt tool use, and added the first **knowledge base** the model searches by itself |
-| **Dianoia-1.2** | Dec 24, 2026 | Same model as 1.1. Search is about ten times faster, and the same knowledge in four languages is handled as one ([post 21](research/21_dianoia12_active_rag.md)) |
+| **Dianoia-1.1** | Dec 21, 2026 | Removed an adapter that hurt tool use, and added the first **knowledge base** the model searches by itself ([post 21](research/21_dianoia11.md)) |
+| **Dianoia-1.2** | Dec 24, 2026 | Same model as 1.1. Search is about ten times faster, and the same knowledge in four languages is handled as one ([post 22](research/22_dianoia12_active_rag.md)) |
 
 ### Dianoia-1.1: a cleaner model and its first knowledge base
 
@@ -55,7 +55,7 @@ T2 Lab works by three rules.
 - **The knowledge base sits on the model server.** It is not tied to one app, and the model decides when to search.
 - **Speed was the weak point.** One search took about 4 seconds, which is what 1.2 fixed.
 
-The last row only holds questions the model had missed, and about half of them ask for saved values nobody could know without the documents, so don't read it as everyday accuracy. The search was improved once more after this test and not measured again in its final form.
+The last row only holds questions the model had missed, and about half of them ask for saved values nobody could know without the documents, so don't read it as everyday accuracy. The search was improved once more after this test and not measured again in its final form. Details are in [post 21](research/21_dianoia11.md) (Korean).
 
 ## New in Dianoia-1.2: active RAG
 
@@ -72,7 +72,7 @@ The model decides whether it needs to search, writes its own query, opens only t
 | Median time | 3.97 s | **0.40 s** |
 | Right document in the top 8 | 87.4% | **94.5%** (p < 0.001) |
 
-The first row only holds questions the model had missed at least once from memory, and they were written from documents in the knowledge base, so the gap looks larger than it would in everyday use. The two columns were also graded in different ways. Limits, failures and what is withheld are in [post 21](research/21_dianoia12_active_rag.md) (Korean).
+The first row only holds questions the model had missed at least once from memory, and they were written from documents in the knowledge base, so the gap looks larger than it would in everyday use. The two columns were also graded in different ways. Limits, failures and what is withheld are in [post 22](research/22_dianoia12_active_rag.md) (Korean).
 
 ## How it started
 
@@ -175,7 +175,7 @@ Every benchmark dropped slightly except Korean reading, which went up. The adapt
 
 ## The road here
 
-Training wasn't the plan at first. It started with just getting a big model to run on this PC, then adding knowledge, then making it remember things from one mention, and finally touching the weights. I wrote it up as a series of research posts (in Korean, 21 so far): **→ [research log](research/README.md)**
+Training wasn't the plan at first. It started with just getting a big model to run on this PC, then adding knowledge, then making it remember things from one mention, and finally touching the weights. I wrote it up as a series of research posts (in Korean, 22 so far): **→ [research log](research/README.md)**
 
 The full technical report (method, every measurement, limitations) is in **[REPORT.md](REPORT.md)**.
 
@@ -183,7 +183,7 @@ The full technical report (method, every measurement, limitations) is in **[REPO
 
 - `src/`: training and evaluation pipeline (code map in REPORT.md §7)
 - `REPORT.md`: technical report
-- `research/`: step-by-step research posts (21 so far)
+- `research/`: step-by-step research posts (22 so far)
 - **Not included:** model weights, the adapter, training data, and how the data was collected
   - Training data: about 2,900 private Korean step-by-step solutions made with several teacher LLMs, filtered by automatic answer matching and repetition-loop filtering.
 
