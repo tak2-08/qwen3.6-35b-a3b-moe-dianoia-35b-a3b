@@ -71,6 +71,12 @@ The model decides whether it needs to search, writes its own query, opens only t
 | Cannot be answered: made-up answers | 75.8% | **20.0%** |
 | Already known: correct | 100% | 100% |
 
+| 36 questions that say "no web search" | Without the safeguard | With it |
+|---|---|---|
+| Correct | 20 | **31** (p = 0.001) |
+
+The table above shows a safeguard: when the model does not know something but fails to look it up, the server looks it up instead. The model tended to read "no web search" as "search nothing at all".
+
 | Search, same 254 questions | Before (1.1) | Now (1.2) |
 |---|---|---|
 | Median time | 3.97 s | **0.40 s** |
