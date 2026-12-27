@@ -3,7 +3,7 @@
 [English](README.md) | **한국어**
 
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE)
-![Model](https://img.shields.io/badge/model-Dianoia--1.2%2035B--A3B-purple)
+![Model](https://img.shields.io/badge/model-Dianoia--1.4%2035B--A3B-purple)
 ![Base model](https://img.shields.io/badge/base-Qwen3.6--35B--A3B%20MoE-blue)
 ![GPU](https://img.shields.io/badge/GPU-RTX%203070%208GB-76b900)
 ![RAM](https://img.shields.io/badge/RAM-16GB-informational)
@@ -42,6 +42,8 @@ T2 Lab은 세 가지 원칙으로 일한다.
 | Dianoia-1 | 2026-12-16 | 합친 모델에 어댑터 두 개를 얹은 첫 완성판. 앱에 연결 ([19편](research/19_dianoia1_final_build.md), [20편](research/20_dianoia1_spec.md)) |
 | **Dianoia-1.1** | 2026-12-21 | 도구 사용을 떨어뜨리던 어댑터를 빼고, 모델이 스스로 찾아보는 **지식베이스**를 처음 붙임 ([21편](research/21_dianoia11.md)) |
 | **Dianoia-1.2** | 2026-12-24 | 모델은 1.1과 같음. 검색이 약 10배 빨라지고, 네 언어의 같은 지식을 하나로 다룸 ([22편](research/22_dianoia12_active_rag.md)) |
+| Dianoia-1.3 | 2026-12-24 | 지식베이스를 고친 기록을 남기고 되돌릴 수 있게 함 (자세한 설계는 [비공개]) |
+| **Dianoia-1.4** | 2026-12-27 | 빠져 있던 MTP를 되살려 짧은 대화의 글 쓰는 속도가 약 38% 빨라짐. 긴 작업용 메모장 추가 ([23편](research/23_dianoia14_long_work.md)) |
 
 ### Dianoia-1.1: 모델을 다듬고 지식베이스를 붙이다
 

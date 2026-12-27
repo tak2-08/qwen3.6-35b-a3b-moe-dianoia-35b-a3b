@@ -3,7 +3,7 @@
 **English** | [한국어](README.ko.md)
 
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE)
-![Model](https://img.shields.io/badge/model-Dianoia--1.2%2035B--A3B-purple)
+![Model](https://img.shields.io/badge/model-Dianoia--1.4%2035B--A3B-purple)
 ![Base model](https://img.shields.io/badge/base-Qwen3.6--35B--A3B%20MoE-blue)
 ![GPU](https://img.shields.io/badge/GPU-RTX%203070%208GB-76b900)
 ![RAM](https://img.shields.io/badge/RAM-16GB-informational)
@@ -42,6 +42,8 @@ T2 Lab works by three rules.
 | Dianoia-1 | Dec 16, 2026 | First complete build: the merged model plus two adapters, connected to a desktop app ([post 19](research/19_dianoia1_final_build.md), [post 20](research/20_dianoia1_spec.md)) |
 | **Dianoia-1.1** | Dec 21, 2026 | Removed an adapter that hurt tool use, and added the first **knowledge base** the model searches by itself ([post 21](research/21_dianoia11.md)) |
 | **Dianoia-1.2** | Dec 24, 2026 | Same model as 1.1. Search is about ten times faster, and the same knowledge in four languages is handled as one ([post 22](research/22_dianoia12_active_rag.md)) |
+| Dianoia-1.3 | Dec 24, 2026 | Changes to the knowledge base are recorded and can be undone (design withheld) |
+| **Dianoia-1.4** | Dec 27, 2026 | Restored the missing MTP layer: writing in short chats is about 38% faster, reading long text is slower. Added a work memo for long jobs ([post 23](research/23_dianoia14_long_work.md)) |
 
 ### Dianoia-1.1: a cleaner model and its first knowledge base
 
