@@ -3,7 +3,7 @@
 [English](README.md) | **한국어**
 
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE)
-![Model](https://img.shields.io/badge/model-Dianoia--1.4%2035B--A3B-purple)
+![Model](https://img.shields.io/badge/model-Dianoia--1.5%20%7C%202-purple)
 ![Base model](https://img.shields.io/badge/base-Qwen3.6--35B--A3B%20MoE-blue)
 ![GPU](https://img.shields.io/badge/GPU-RTX%203070%208GB-76b900)
 ![RAM](https://img.shields.io/badge/RAM-16GB-informational)
@@ -11,7 +11,7 @@
 
 > Qwen3.6-35B-A3B(MoE)에 LoRA를 붙여 한국어 시험 문제를 단계별로 더 잘 풀게 만든 개인 연구 기록
 
-**이름에 대해.** 이 프로젝트에서 만드는 모델의 이름은 **Dianoia**(디아노이아)이고, 만든 곳은 **T2 Lab**(Tak2의 실험실)이다. 플라톤이 "단계를 밟아 따져 가는 사고"를 부른 말이다. 버전은 기본판 `Dianoia-1 35B-A3B`, 추론 특화판 `Dianoia-1 35B-A3B-R` 방식으로 적는다. 모두 [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B)(Apache-2.0)를 바탕으로 하며, 기본 모델은 원래 라이선스를 그대로 따른다. 이 저장소에는 가중치가 들어 있지 않다.
+**이름에 대해.** 이 프로젝트에서 만드는 모델의 이름은 **Dianoia**(디아노이아)이고, 만든 곳은 **T2 Lab**(Tak2의 실험실)이다. 플라톤이 "단계를 밟아 따져 가는 사고"를 부른 말이다. 버전은 기본판 `Dianoia-1 35B-A3B`, 추론 특화판 `Dianoia-1 35B-A3B-R` 방식으로 적는다. 1.5까지는 [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B), 2는 [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B)(모두 Apache-2.0)를 바탕으로 하며, 기본 모델은 원래 라이선스를 그대로 따른다. 이 저장소에는 가중치가 들어 있지 않다.
 
 ## T2 Lab
 
@@ -32,7 +32,8 @@ T2 Lab은 세 가지 원칙으로 일한다.
 - **무엇인가:** T2 Lab이 Qwen3.6-35B-A3B(전체 35B, 한 번에 3B만 쓰는 MoE 모델)를 바탕으로 만드는 모델이다. 한국어 문제를 단계별로 따져 풀고, 더 적은 토큰으로 분명한 답을 내도록 다듬었다.
 - **어디서 도나:** 이 저장소의 작업은 거의 모두 학습까지 포함해 RTX 3070 8GB, RAM 16GB[^ram]인 집 컴퓨터 한 대에서 했다. Dianoia-1.2의 일부 실험에는 Kaggle의 가속기도 빌려 썼다.[^kaggle]
 - **어떻게 만드나:** 바꾼 것은 모두 같은 문항으로 원본 모델과 짝 비교해 본 뒤에 남길지 정한다.
-- **새로워진 점(Dianoia-1.2):** 능동형 RAG. 찾아볼지 말지를 모델이 스스로 정하고, 자료가 없으면 없다고 말한다. 아래에 정리했다.
+- **새로워진 점(Dianoia-1.5와 2):** 1.5는 답을 한 번 확인하는 단계 등을 넣었고 지어낸 답이 줄었다. 2는 바탕을 Qwen4로 바꿔 짧은 질문에 더 빨리 답한다([24편](research/24_dianoia15_and_2.md)).
+- **Dianoia-1.2부터:** 능동형 RAG. 찾아볼지 말지를 모델이 스스로 정하고, 자료가 없으면 없다고 말한다. 아래에 정리했다.
 - **어디로 가나:** 자료가 없을 때 지어내는 답을 더 줄이는 것, 도구를 언제 부를지 판단하는 능력, 그리고 모델 안에 지식을 담아 두는 방법을 연구하고 있다.
 
 ## 버전별로 달라진 것
@@ -44,6 +45,8 @@ T2 Lab은 세 가지 원칙으로 일한다.
 | **Dianoia-1.2** | 2026-12-24 | 모델은 1.1과 같음. 검색이 약 10배 빨라지고, 네 언어의 같은 지식을 하나로 다룸 ([22편](research/22_dianoia12_active_rag.md)) |
 | Dianoia-1.3 | 2026-12-24 | 지식베이스를 고친 기록을 남기고 되돌릴 수 있게 함 (자세한 설계는 [비공개]) |
 | **Dianoia-1.4** | 2026-12-27 | 빠져 있던 MTP를 되살려 짧은 대화의 글 쓰는 속도가 약 38% 빨라짐. 긴 작업용 메모장 추가 ([23편](research/23_dianoia14_long_work.md)) |
+| **Dianoia-1.5** | 2026-12-31 | 지어낸 답이 64문항 중 12개에서 3개로 줄고, 글 쓰는 속도가 약 1.6배가 됨 ([24편](research/24_dianoia15_and_2.md)) |
+| **Dianoia-2** | 2026-12-31 | 바탕을 Qwen4-35B-A3B로 바꿈. 짧은 사실 질문의 평균 답 시간이 약 32초에서 19초로 줄어듦. 1.5와의 정확도 차이는 찾지 못함 ([24편](research/24_dianoia15_and_2.md)) |
 
 ### Dianoia-1.1: 모델을 다듬고 지식베이스를 붙이다
 
@@ -215,7 +218,7 @@ MoE 모델 무게의 대부분은 "전문가(routed expert)"들이다. 이걸 GP
 
 ## 라이선스
 
-CC BY-NC 4.0. 비상업적 연구·교육 목적으로만 쓸 수 있다. [LICENSE](LICENSE) 참고. 기본 모델(Qwen3.6-35B-A3B, Apache-2.0)과 llama.cpp(MIT)는 각자의 라이선스를 따른다. "Dianoia"는 이 프로젝트의 모델 이름일 뿐이고 그 라이선스를 바꾸지 않는다.
+CC BY-NC 4.0. 비상업적 연구·교육 목적으로만 쓸 수 있다. [LICENSE](LICENSE) 참고. 기본 모델(Qwen3.6-35B-A3B와 Qwen4-35B-A3B, Apache-2.0)과 llama.cpp(MIT)는 각자의 라이선스를 따른다. "Dianoia"는 이 프로젝트의 모델 이름일 뿐이고 그 라이선스를 바꾸지 않는다.
 
 [^ram]: 2026년 12월 23일에 32GB로 업그레이드했다. 그 전의 결과는 16GB에서 쟀다.
 [^kaggle]: Kaggle의 NVIDIA Tesla T4 x2 (2026년 12월). 학습이 되는지 보는 짧은 시험과, Dianoia-1.2 비교에서 "기억만"으로 답한 부분에 썼다. Dianoia-1.2의 답과 검색 시간은 집 컴퓨터에서 쟀다.

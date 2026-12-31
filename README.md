@@ -3,7 +3,7 @@
 **English** | [한국어](README.ko.md)
 
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE)
-![Model](https://img.shields.io/badge/model-Dianoia--1.4%2035B--A3B-purple)
+![Model](https://img.shields.io/badge/model-Dianoia--1.5%20%7C%202-purple)
 ![Base model](https://img.shields.io/badge/base-Qwen3.6--35B--A3B%20MoE-blue)
 ![GPU](https://img.shields.io/badge/GPU-RTX%203070%208GB-76b900)
 ![RAM](https://img.shields.io/badge/RAM-16GB-informational)
@@ -11,7 +11,7 @@
 
 > A personal research log: adding a LoRA to Qwen3.6-35B-A3B (MoE) so it solves Korean exam questions step by step, better and shorter.
 
-**About the name.** The models from this project are called **Dianoia**, made by **T2 Lab** (Tak2's lab). Dianoia is Plato's word for thinking that works through a problem step by step. Version names follow the pattern `Dianoia-1 35B-A3B` for the general build and `Dianoia-1 35B-A3B-R` for the reasoning build. All of them are built on [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) (Apache-2.0), which keeps its own license. This repo does not include any weights.
+**About the name.** The models from this project are called **Dianoia**, made by **T2 Lab** (Tak2's lab). Dianoia is Plato's word for thinking that works through a problem step by step. Version names follow the pattern `Dianoia-1 35B-A3B` for the general build and `Dianoia-1 35B-A3B-R` for the reasoning build. Versions up to 1.5 are built on [Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) and Dianoia-2 on [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) (both Apache-2.0); the base models keep their own licenses. This repo does not include any weights.
 
 ## T2 Lab
 
@@ -32,7 +32,8 @@ T2 Lab works by three rules.
 - **What it is:** T2 Lab's model family, built on Qwen3.6-35B-A3B (a 35B Mixture-of-Experts model with 3B active parameters). It is tuned to work through Korean problems step by step and finish with a clear answer, in fewer tokens.
 - **Where it runs:** almost everything in this repo, training included, was done on one home PC with an RTX 3070 8 GB and 16 GB of RAM.[^ram] Some Dianoia-1.2 experiments also used a borrowed Kaggle accelerator.[^kaggle]
 - **How it is built:** every change is measured against the original model on the same questions, with paired tests, before deciding whether to keep it.
-- **What's new (Dianoia-1.2):** active RAG. The model decides for itself when to look something up, and says so when there is nothing to find. See below.
+- **What's new (Dianoia-1.5 and 2):** 1.5 adds a check before some answers go out, among other changes, and made-up answers fell; 2 moves to Qwen4 and answers short questions sooner ([post 24](research/24_dianoia15_and_2.md), Korean).
+- **Since Dianoia-1.2:** active RAG. The model decides for itself when to look something up, and says so when there is nothing to find. See below.
 - **Where it is going:** fewer made-up answers when nothing was found, better judgment about when to call tools, and knowledge the model can keep inside itself.
 
 ## What changed in each version
@@ -44,6 +45,8 @@ T2 Lab works by three rules.
 | **Dianoia-1.2** | Dec 24, 2026 | Same model as 1.1. Search is about ten times faster, and the same knowledge in four languages is handled as one ([post 22](research/22_dianoia12_active_rag.md)) |
 | Dianoia-1.3 | Dec 24, 2026 | Changes to the knowledge base are recorded and can be undone (design withheld) |
 | **Dianoia-1.4** | Dec 27, 2026 | Restored the missing MTP layer: writing in short chats is about 38% faster, reading long text is slower. Added a work memo for long jobs ([post 23](research/23_dianoia14_long_work.md)) |
+| **Dianoia-1.5** | Dec 31, 2026 | Made-up answers fell from 12 to 3 of 64 questions, and writing is about 1.6 times as fast ([post 24](research/24_dianoia15_and_2.md)) |
+| **Dianoia-2** | Dec 31, 2026 | New base, Qwen4-35B-A3B. Average time on short factual questions went from about 32 to 19 seconds. No accuracy difference from 1.5 was found ([post 24](research/24_dianoia15_and_2.md)) |
 
 ### Dianoia-1.1: a cleaner model and its first knowledge base
 
@@ -211,7 +214,7 @@ See [CITATION.cff](CITATION.cff) (GitHub shows a "Cite this repository" button).
 
 ## License
 
-CC BY-NC 4.0: non-commercial research and education only. See [LICENSE](LICENSE). The base model (Qwen3.6-35B-A3B, Apache-2.0) and llama.cpp (MIT) keep their own licenses. "Dianoia" is this project's model name and does not change those licenses.
+CC BY-NC 4.0: non-commercial research and education only. See [LICENSE](LICENSE). The base models (Qwen3.6-35B-A3B and Qwen4-35B-A3B, Apache-2.0) and llama.cpp (MIT) keep their own licenses. "Dianoia" is this project's model name and does not change those licenses.
 
 [^ram]: Upgraded to 32 GB on December 23, 2026. Results from before that date were measured with 16 GB.
 [^kaggle]: Kaggle's NVIDIA Tesla T4 x2 (December 2026). It was used for short training feasibility tests and for the "from memory only" answers in the Dianoia-1.2 comparison. The Dianoia-1.2 answers and the search timings come from the home PC.
